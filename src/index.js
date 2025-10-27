@@ -232,3 +232,12 @@ bot.on('text', async ctx => {
 });
 
 bot.launch().then(() => console.log('✅ Bot started (long polling)'));
+import express from "express";
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req, res) => res.send("✅ Bot is running (Render ping OK)"));
+
+app.listen(PORT, () => {
+  console.log(`🌍 Server running on port ${PORT}`);
+});
